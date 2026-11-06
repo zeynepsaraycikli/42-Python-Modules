@@ -7,17 +7,25 @@ class Plant:
     def show(self)->None:
         print(f"{self.name}: {self.height:.1f}cm, {self.age_day} days old")
 
+    def grow(self) -> None:
+        self.height+=0.8
+
+    def age(self) -> None:
+        self.age_day +=1
 def ft_plant_growth()->None:
     rose = Plant("Rose",25.0,30)
+    print("=== Garden Plant Growth ===")
+    rose.show()
+
     first=rose.height
     for i in range(1,8):
-        print(f"===Day {i} ===")
+        rose.grow()
+        rose.age()
+        print(f"=== Day {i} ===")
         rose.show()
-        rose.height+=0.8
-        rose.age_day+=1
-
+    
     last=rose.height
-    growth = round(last-first,1)
-    print(f"Growth this week: {growth}cm")
+    total_growth = float(round(last-first,1))
+    print(f"Growth this week: {total_growth}cm")
 if __name__ == "__main__":
     ft_plant_growth()
