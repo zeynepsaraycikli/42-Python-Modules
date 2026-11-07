@@ -1,52 +1,53 @@
-from typing import List, Optional
-
-
 class GardenError(Exception):
-    def __init__(self, message: Optional[str] = None) -> None:
+    def __init__(self, message: str) -> None:
+        self.message = str(message)
         if message is None:
             message = "Unknown garden error"
         super().__init__(message)
 
 
 class PlantError(GardenError):
-    def __init__(self, message: Optional[str] = None) -> None:
+    def __init__(self, message: str) -> None:
         if message is None:
             message = "Unknown plant error"
         super().__init__(message)
 
 
 def water_plant(plant_name: str) -> None:
-    if plant_name != str.capitalize(plant_name):
-        raise PlantError(f"Invalid plant name to water: '{plant_name}'")
+    if plant_name != plant_name.capitalize():
+        raise PlantError(f"Invalid plant name to water: {plant_name}")
     print(f"Watering {plant_name}: [OK]")
 
 
-def test_watering_system(plants: List[str]) -> None:
+def watering() -> None:
+    print("=== Garden Watering System ===")
+    print("Testing valid plants")
     print("Opening watering system")
+    plants = ["Tomato", "Lettuce", "Carrot"]
+
     try:
-        for plant in plants:
-            water_plant(plant)
+        for p in plants:
+            water_plant(p)
     except PlantError as e:
         print(f"Caught PlantError: {e}")
-        print(".. ending tests and returning to main")
-        return
     finally:
         print("Closing watering system")
 
+    print("Testing with invalid plants...")
+    print("Opening watering system")
+    plants = ["Tomato", "lettuce", "carrot"]
+    try:
+        for p in plants:
+            water_plant(p)
+    except PlantError as e:
+        print(f"Caught PlantError: {e}")
+    finally:
+        print("Closing watering system")
+        print(".. ending tests and returning to main")
 
-def main() -> None:
-    print("=== Garden Watering System ===")
-
-    print("Testing valid plants...")
-    valid_plants = ["Tomato", "Lettuce", "Carrots"]
-    test_watering_system(valid_plants)
-
-    print("Testing invalid plants...")
-    invalid_plants = ["Tomato", "lettuce"]
-    test_watering_system(invalid_plants)
-
-    print("Cleanup always happens, even with errors!")
+    print("Testing with invalid plants...")
 
 
 if __name__ == "__main__":
-    main()
+    watering()
+    print("All custom error types work correctly")
