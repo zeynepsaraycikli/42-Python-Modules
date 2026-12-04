@@ -1,0 +1,10 @@
+# requirements.txt - pip için bağımlılık dosyası
+# =================================================
+# Bu dosya, projenin çalışması için gerekli dış kütüphaneleri listeler.
+# pip install -r requirements.txt komutu ile yüklenir.
+#
+# >= operatörü: "bu versiyon veya üstü" anlamına gelir.
+# Bu sayede uyumlu herhangi bir versiyon kurulabilir.
+
+pandas>=2.0.0
+numpy>=1.24.0

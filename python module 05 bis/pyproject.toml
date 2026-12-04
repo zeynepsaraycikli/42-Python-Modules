@@ -1,0 +1,23 @@
+# pyproject.toml - Poetry için proje yapılandırma dosyası
+# =======================================================
+# Bu dosya, projenin metadata'sını ve bağımlılıklarını tanımlar.
+# Poetry, bu dosyadan yola çıkarak bağımlılıkları çözümler ve
+# poetry.lock dosyasına pinler. Böylece her kurulum aynı sonucu verir.
+#
+# [tool.poetry]: Poetry'ye özel ayarlar
+# [tool.poetry.dependencies]: Projenin bağımlılıkları
+
+[tool.poetry]
+name = "the-codex-ex0"
+version = "1.0.0"
+description = "The Sealed Laboratory - Exercise 0"
+authors = ["Student"]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+pandas = "^2.0.0"
+numpy = "^1.24.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

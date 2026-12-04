@@ -1,0 +1,6 @@
+# requirements.txt - Exercise 1 bağımlılıkları
+# ===============================================
+# python-dotenv: .env dosyalarını okuyup ortam değişkenlerine yükler.
+# Bu sayede gizli bilgileri (API key, şifre) kaynak kodundan ayırabiliriz.
+
+python-dotenv>=1.0.0
